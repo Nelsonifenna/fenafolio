@@ -1,4 +1,4 @@
-# Ifenna Nelson Agada — Portfolio
+# Nelson J Fena — Portfolio
 
 Personal portfolio site built with Next.js (App Router), TypeScript and Tailwind CSS.
 

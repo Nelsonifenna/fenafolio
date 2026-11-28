@@ -6,7 +6,7 @@ import { ProjectGrid } from "@/components/work/project-grid";
 export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Projects by Ifenna Nelson Agada: FenaDaily, FenaFilter, FenaProof and Fena Research Agent — web applications, AI tools and digital publishing.",
+    "Projects by Nelson J Fena: FenaDaily, FenaFilter, FenaProof and Fena Research Agent — web applications, AI tools and digital publishing.",
   path: "/work",
 });
 

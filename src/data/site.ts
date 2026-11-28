@@ -24,17 +24,18 @@ function resolveSiteUrl(): string {
 }
 
 export const site = {
-  name: "Ifenna Nelson Agada",
+  /** Display name. Its first word is used for "Hi, I'm …" and the footer credit. */
+  name: "Nelson J Fena",
   /** Short form used in the navigation wordmark. */
-  shortName: "Ifenna Agada",
-  /** Initials used in the favicon and monogram. */
-  initials: "IA",
+  shortName: "Nelson J Fena",
+  /** Initials used in the monogram (the favicon is src/app/icon.svg). */
+  initials: "NF",
   role: "Software Developer · Technical Writer · AI & Web3",
   url: resolveSiteUrl(),
 
   /** Used as the default <meta name="description">. */
   description:
-    "Ifenna Nelson Agada is a software developer and technical writer building digital products and exploring software, AI and emerging technology.",
+    "Nelson J Fena is a software developer and technical writer building digital products and exploring software, AI and emerging technology.",
 
   /** Public email — used across the site and by the contact form. */
   email: "nelsonjosep1878@gmail.com",
@@ -47,8 +48,9 @@ export const site = {
 
   /** Set `show: true` to display an availability line in the hero. */
   availability: {
-    show: false,
-    label: "Open to select projects and roles",
+    show: true,
+    label:
+      "Open to freelance projects, technical writing, AI-related work, and interesting collaborations.",
   },
 
   /** Path under /public to your portrait, e.g. "/images/portrait.jpg". */

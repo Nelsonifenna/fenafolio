@@ -10,7 +10,7 @@ import { Portrait } from "@/components/portrait";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "About Ifenna Nelson Agada — a software developer and technical writer building digital products and exploring AI, Web3 and emerging technology.",
+    "About Nelson J Fena — a software developer and technical writer building digital products and exploring AI, Web3 and emerging technology.",
   path: "/about",
 });
 
@@ -47,7 +47,7 @@ function Block({
 export default function AboutPage() {
   return (
     <div className="pb-24 md:pb-32">
-      <PageHeader label="About" title="Hi, I'm Ifenna." intro={about.intro} />
+      <PageHeader label="About" title={`Hi, I'm ${site.name.split(" ")[0]}.`} intro={about.intro} />
 
       <div className="container-page">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">

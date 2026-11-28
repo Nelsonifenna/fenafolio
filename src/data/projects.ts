@@ -71,7 +71,7 @@ export const projects: Project[] = [
   {
     slug: "fenaproof",
     title: "FenaProof",
-    subtitle: "Live as Proofline",
+    subtitle: "The live application is branded Proofline",
     summary:
       "An application for tracking real-world evidence — organising photos, updates and milestones into a clear, trackable record of work that happens somewhere you can't be.",
     category: "Web Application / Evidence Tracking",

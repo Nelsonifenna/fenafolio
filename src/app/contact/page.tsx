@@ -7,7 +7,7 @@ import { SocialLinks } from "@/components/social-links";
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Ifenna Nelson Agada about software, technical writing, AI or Web3 work.",
+    "Get in touch with Nelson J Fena about software, technical writing, AI or Web3 work.",
   path: "/contact",
 });
 

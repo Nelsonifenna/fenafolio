@@ -72,8 +72,8 @@ export function Hero() {
           </ul>
 
           {site.availability.show && (
-            <p className="mt-8 flex items-center gap-2 text-sm text-ink-soft">
-              <span aria-hidden className="size-2 rounded-full bg-accent" />
+            <p className="mt-8 flex max-w-xl animate-rise items-start gap-3 text-sm leading-relaxed text-ink-soft [animation-delay:360ms]">
+              <span aria-hidden className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent" />
               {site.availability.label}
             </p>
           )}

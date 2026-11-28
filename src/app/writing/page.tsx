@@ -7,7 +7,7 @@ import { WritingIndex } from "@/components/writing/writing-index";
 export const metadata = pageMetadata({
   title: "Writing",
   description:
-    "Guides and reviews on technology, AI and crypto by Ifenna Nelson Agada, published on FenaDaily.",
+    "Guides and reviews on technology, AI and crypto by Nelson J Fena, published on FenaDaily.",
   path: "/writing",
 });
 
