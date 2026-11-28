@@ -9,7 +9,7 @@ interface SocialLinksProps {
 
 /**
  * Renders social profiles from `src/data/site.ts`. Entries without a URL are
- * shown as "To be added" text — never as a link.
+ * shown as "To be added" text, never as a link.
  */
 export function SocialLinks({ variant = "list" }: SocialLinksProps) {
   if (variant === "inline") {

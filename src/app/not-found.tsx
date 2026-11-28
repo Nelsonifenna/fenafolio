@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="container-page py-24 md:py-40">
-      <p className="eyebrow">404 — Not found</p>
+      <p className="eyebrow">Error 404</p>
       <h1 className="mt-6 max-w-3xl font-serif text-display font-normal text-balance">
         This page doesn&apos;t exist.
       </h1>

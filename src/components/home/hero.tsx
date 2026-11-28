@@ -84,7 +84,7 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Index of disciplines — links the hero to the focus section. */}
+      {/* Index of disciplines. Links the hero to the focus section. */}
       <ol className="mt-16 grid grid-cols-2 border-t border-line md:mt-24 md:grid-cols-4">
         {focusAreas.map((area, i) => (
           <li

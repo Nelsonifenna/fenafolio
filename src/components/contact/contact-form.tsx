@@ -23,7 +23,7 @@ export function ContactForm() {
     const message = String(data.get("message") ?? "").trim();
 
     const subject = `Website enquiry from ${name}`;
-    const body = `${message}\n\n— ${name}${from ? ` (${from})` : ""}`;
+    const body = `${message}\n\n${name}${from ? `\n${from}` : ""}`;
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`;
@@ -83,7 +83,7 @@ export function ContactForm() {
         </button>
         <p className="max-w-sm text-xs leading-relaxed text-muted" aria-live="polite">
           {!configured
-            ? "Form inactive — add an email address in src/data/site.ts to enable it."
+            ? "This form is turned off until an email address is added in src/data/site.ts."
             : status === "opened"
               ? "Your email app should have opened with the message ready to send."
               : "This opens your own email app with the message pre-filled. Nothing is stored on this site."}

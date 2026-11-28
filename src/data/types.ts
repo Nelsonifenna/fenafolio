@@ -2,7 +2,7 @@
  * Shared content types.
  *
  * Every piece of editable site content is described here and lives in
- * `src/data/*`. Components only read from those files — you should never
+ * `src/data/*`. Components only read from those files, so you should never
  * need to edit a component to change what the site says.
  */
 
@@ -24,7 +24,7 @@ export interface SocialLink {
 }
 
 /**
- * Long-form case study content. Every section is optional — sections left
+ * Long-form case study content. Every section is optional. Sections left
  * out are hidden on the page, so only add what is true and known.
  */
 export interface CaseStudy {
@@ -32,7 +32,7 @@ export interface CaseStudy {
   problem?: string;
   /** Why you built it. */
   motivation?: string;
-  /** What the product does — list only features you have verified. */
+  /** What the product does. List only features you have verified. */
   features?: string[];
   role?: string;
   goals?: string[];

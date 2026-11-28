@@ -10,7 +10,7 @@ import { Portrait } from "@/components/portrait";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "About Nelson J Fena — a software developer and technical writer building digital products and exploring AI, Web3 and emerging technology.",
+    "About Nelson J Fena, a software developer and technical writer who builds web apps and AI tools and is currently exploring Web3.",
   path: "/about",
 });
 
@@ -133,8 +133,8 @@ export default function AboutPage() {
 
             <Block label="06" title="Technologies & skills" wide>
               <p className="-mt-2 mb-8 max-w-prose leading-relaxed text-ink-soft">
-                The tools and areas I work with, grouped by where they fit. Some I use
-                every day; others, like Web3, are areas I research and explore.
+                These are the tools and topics I work with. I use some of them every
+                day. Others, like Web3, are things I&apos;m mostly researching for now.
               </p>
               <dl className="grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
                 {skills.map((group) => (
@@ -157,7 +157,7 @@ export default function AboutPage() {
 
             <section className="border-t border-ink pt-12 md:pt-16">
               <h2 className="max-w-xl font-serif text-title font-normal text-balance">
-                Let&apos;s build something useful.
+                Want to work together?
               </h2>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href="/contact">Get in touch</ButtonLink>

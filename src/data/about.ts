@@ -11,75 +11,75 @@ export const focusAreas: FocusArea[] = [
     index: "01",
     title: "Software Development",
     description:
-      "Web applications built with Next.js, React and TypeScript — from a digital publication to AI-assisted tools.",
+      "I build web apps with Next.js, React and TypeScript. So far that has included a digital publication and a few AI-assisted tools.",
     topics: ["Full-stack web apps", "APIs & integrations", "Deployment"],
   },
   {
     index: "02",
     title: "Technical Writing",
     description:
-      "Guides, reviews and explainers that make technology easier to understand, published on FenaDaily.",
+      "I write guides, reviews and explainers for FenaDaily. I try to keep them practical and easy to follow.",
     topics: ["Guides & explainers", "Reviews", "Research synthesis"],
   },
   {
     index: "03",
     title: "AI Applications",
     description:
-      "Integrating language models into real products, and experimenting with agents and tool calling.",
+      "I've added language models to real products, and I'm experimenting with agents that can call tools.",
     topics: ["LLM integration", "AI agents", "Tool calling"],
   },
   {
     index: "04",
     title: "Web3 & Emerging Tech",
     description:
-      "Researching blockchain ecosystems and on-chain technology, and following where emerging tech is heading.",
+      "This one is more research than building for now. I read about blockchain ecosystems and on-chain tech, and keep an eye on where things are going.",
     topics: ["Ecosystem research", "EVM", "On-chain technology"],
   },
 ];
 
 /** The sentence that ties the four areas together on the homepage. */
 export const focusStatement =
-  "The common thread is learning by building. I pick up unfamiliar tools, figure out how they work, turn ideas into working products — and write about what I learn along the way.";
+  "These overlap a lot for me. I usually learn a new tool by building something with it, and then I write about it, partly to make sure I really understand it.";
 
 export const about = {
   /** Homepage About preview. */
   preview:
-    "I enjoy the process of turning ideas into working products — figuring out how things work, adapting to unfamiliar tools, solving problems, and learning through experimentation.",
+    "I'm happiest when an idea turns into something that works. Most of my learning happens along the way, by experimenting with tools I haven't used before and fixing whatever breaks.",
 
   /** Lead paragraph at the top of the About page. */
   intro:
-    "I'm a software developer and technical writer interested in building useful digital products and exploring emerging technology.",
+    "I'm a software developer and technical writer. I like building things that are actually useful, and I spend a lot of time trying out new technology.",
 
   /** About page story, in sections. */
   story: [
     {
       title: "Building",
       paragraphs: [
-        "Over the past five years, I've been building web applications and experimenting with different technologies, from frontend and full-stack development to AI-powered tools and Web3 ecosystems.",
-        "I enjoy the process of turning ideas into working products — figuring out how things work, adapting to unfamiliar tools, solving problems, and learning through experimentation.",
+        "I've been building web applications for the past five years. Along the way I've worked on frontend and full-stack projects, built AI-powered tools, and spent time exploring Web3.",
+        "What I enjoy most is getting an idea to the point where it actually works. That usually means figuring out how something works, learning a tool I haven't used before, and solving problems as they come up. A lot of what I know, I learned by experimenting.",
       ],
     },
     {
       title: "Beyond code",
       paragraphs: [
-        "Beyond development, I'm interested in writing, music, acting, and creative expression. I'm currently exploring music production and learning more about how technology continues to shape the way people work, create, and interact.",
+        "Outside of development, I'm into writing, music and acting. Right now I'm learning music production, and I'm curious about how technology keeps changing the way people work and make things.",
       ],
     },
     {
       title: "Where I'm heading",
       paragraphs: [
-        "My long-term goal is simple: build things people genuinely need, find useful problems worth solving, and continue developing the skills to turn ideas into meaningful products.",
+        "Long term, I want to build things people actually need. That means finding problems worth solving and getting better at building real products around them.",
       ],
     },
   ],
 
   /** Short closing line, set large. */
-  signOff: "I'm always exploring, building, and adapting.",
+  signOff: "I'm still learning, and I like it that way.",
 
   whatIDo: [
     {
       title: "Build",
-      body: "Web applications and AI-powered tools — from idea to deployed product.",
+      body: "Web apps and AI-powered tools, which I take all the way through to deployment.",
     },
     {
       title: "Write",
@@ -87,14 +87,14 @@ export const about = {
     },
     {
       title: "Explore",
-      body: "New tools and emerging technology, learned by experimenting with them.",
+      body: "New tools and technology. I learn best by trying things out.",
     },
   ],
 
   currentlyExploring: [
     "Music production",
-    "AI agents and tool-calling workflows",
-    "How technology shapes the way people work, create and interact",
+    "AI agents and tool calling",
+    "How technology is changing the way people work and create",
   ],
 };
 

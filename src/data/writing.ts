@@ -7,7 +7,7 @@ import type { WritingEntry } from "./types";
  *
  * Newest first. For each piece:
  *  - `category` also drives the Writing page filter
- *  - `date`: ISO "YYYY-MM-DD" — leave out if unknown (nothing is shown)
+ *  - `date`: ISO "YYYY-MM-DD". Leave out if unknown (nothing is shown)
  *  - `featured: true` shows it on the homepage (first 4)
  */
 export const writing: WritingEntry[] = [
@@ -26,7 +26,7 @@ export const writing: WritingEntry[] = [
     id: "outlier-ai-pay-2026",
     title: "How Much Does Outlier AI Pay? A 2026 Guide to Earnings, Rates, and What to Expect",
     excerpt:
-      "A guide exploring Outlier AI earning potential, hourly rates, payment methods, and factors affecting earnings.",
+      "What Outlier AI pays, including hourly rates, payment methods and the things that affect how much you can earn.",
     category: "AI",
     publication: "FenaDaily",
     date: "2026-07-14",
@@ -37,10 +37,10 @@ export const writing: WritingEntry[] = [
     id: "binance-review-2026",
     title: "Binance Review (2026)",
     excerpt:
-      "A review exploring Binance's features, fees, security, pros and cons, and suitability for different users.",
+      "A look at Binance's features, fees and security, what it does well and less well, and who it suits.",
     category: "Crypto",
     publication: "FenaDaily",
-    // Publication date not provided — add `date` when known.
+    // Publication date not provided. Add `date` when known.
     url: "https://www.fenadaily.com/article/binance-review-2026",
     featured: true,
   },

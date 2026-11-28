@@ -48,7 +48,7 @@ export function SiteHeader() {
           href="/"
           className="group flex items-baseline gap-3"
           onNavigate={() => setOpen(false)}
-          aria-label={`${site.name} — home`}
+          aria-label={`${site.name}, home`}
         >
           <span className="font-serif text-xl tracking-tight md:text-[1.375rem]">
             {site.shortName}

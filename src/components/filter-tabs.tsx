@@ -35,7 +35,7 @@ export function FilterTabs<T extends string>({
           >
             {option}
             {counts?.[option] !== undefined && (
-              <sup className="ml-1 font-mono text-[0.625rem]">{counts[option]}</sup>
+              <span className="ml-1 opacity-70">({counts[option]})</span>
             )}
           </button>
         );

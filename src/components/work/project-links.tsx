@@ -14,7 +14,7 @@ const linkClass =
 
 /**
  * Live site / GitHub / case study links. Only links that exist are
- * rendered — missing ones are simply left out.
+ * rendered. Missing ones are simply left out.
  */
 export function ProjectLinks({ project, showCaseStudy = false }: ProjectLinksProps) {
   const external = [

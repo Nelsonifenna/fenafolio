@@ -12,7 +12,7 @@ export function SelectedWork() {
         id="work-title"
         index="01"
         label="Selected work"
-        title="Products I've built and shipped."
+        title="Recent projects."
         action={<TextLink href="/work">View all work</TextLink>}
       />
 

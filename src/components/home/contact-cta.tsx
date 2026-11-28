@@ -11,16 +11,19 @@ export function ContactCta() {
     >
       <div className="container-page grid gap-14 md:grid-cols-12">
         <div className="md:col-span-7">
-          <p className="eyebrow">05 — Contact</p>
+          <p className="eyebrow flex gap-4">
+            <span>05</span>
+            <span>Contact</span>
+          </p>
           <h2
             id="contact-title"
             className="mt-6 font-serif text-title font-normal text-balance"
           >
-            Have a project, role or idea worth discussing?
+            Got a project or a role in mind?
           </h2>
           <p className="mt-6 max-w-lg leading-relaxed text-paper/75">
-            I&apos;m interested in building useful products, writing about
-            technology, and talking with people exploring the same ideas.
+            If you&apos;re working on something interesting, or you think I could
+            help, send me an email.
           </p>
           <div className="mt-10 text-2xl md:text-3xl [&_.text-muted]:text-paper/60">
             <EmailLink />

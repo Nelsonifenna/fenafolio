@@ -6,7 +6,7 @@ import { ProjectGrid } from "@/components/work/project-grid";
 export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Projects by Nelson J Fena: FenaDaily, FenaFilter, FenaProof and Fena Research Agent — web applications, AI tools and digital publishing.",
+    "Web apps, AI tools and publishing projects by Nelson J Fena, including FenaDaily, FenaFilter, FenaProof and Fena Research Agent.",
   path: "/work",
 });
 
@@ -16,7 +16,7 @@ export default function WorkPage() {
       <PageHeader
         label="Work"
         title="Things I've built."
-        intro="Web applications, AI tools and a digital publication — each one a way of learning by building. Every project lists its current status; case studies cover what it does and the part I played."
+        intro="These are the web apps, AI tools and publishing projects I've worked on. Each one shows its current status, and the case studies go into what it does and the parts I built."
       />
       <div className="container-page">
         <ProjectGrid projects={projects} tags={projectTags} />

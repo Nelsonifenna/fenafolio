@@ -35,9 +35,9 @@ export const site = {
 
   /** Used as the default <meta name="description">. */
   description:
-    "Nelson J Fena is a software developer and technical writer building digital products and exploring software, AI and emerging technology.",
+    "Portfolio of Nelson J Fena, a software developer and technical writer who builds web apps and AI tools and writes about technology on FenaDaily.",
 
-  /** Public email — used across the site and by the contact form. */
+  /** Public email, used across the site and by the contact form. */
   email: "nelsonjosep1878@gmail.com",
 
   /**
@@ -75,13 +75,11 @@ export const socials: SocialLink[] = [
 
 /** Hero and homepage copy. */
 export const hero = {
-  eyebrow: "Software · Writing · AI · Web3",
-  headline:
-    "I build digital products and explore ideas at the intersection of software, AI, and emerging technology.",
+  headline: "I build web apps and AI tools, and I write about the technology I'm learning.",
   /** A phrase from the headline to set in italic accent. Optional. */
-  headlineEmphasis: "software, AI, and emerging technology",
+  headlineEmphasis: "write",
   intro:
-    "I'm a software developer and technical writer interested in building useful digital products and exploring emerging technologies. My work spans web development, AI-powered applications, technical research, and writing. I enjoy learning by building, adapting to new tools, and turning ideas into real-world products.",
+    "I'm a software developer and technical writer. Most of what I know comes from building real projects: web apps, AI-powered tools, and FenaDaily, the publication I built and write for. I like picking up unfamiliar tools and figuring out how they work, and I usually end up writing about what I learn.",
 };
 
-export const closingMessage = "Always exploring, building, and adapting.";
+export const closingMessage = "Thanks for stopping by.";

@@ -9,7 +9,7 @@ import type { Project } from "./types";
  *  - `tags` drive the Work page filter.
  *  - `thumbnail`: put an image in /public/projects/ and reference it as
  *    "/projects/name.webp". Without one, a typographic plate is shown.
- *  - `liveUrl` / `repoUrl`: leave out until public — nothing is rendered.
+ *  - `liveUrl` / `repoUrl`: leave out until public. Nothing is rendered.
  *  - `caseStudy`: generates /work/<slug>. Sections you leave out are hidden.
  *  - `featured: true` shows the project on the homepage.
  *
@@ -21,7 +21,7 @@ export const projects: Project[] = [
     slug: "fenadaily",
     title: "FenaDaily",
     summary:
-      "A digital publication designed to make information easier to discover and read across technology, AI, crypto, business, and other topics.",
+      "A digital publication covering technology, AI, crypto, business and more. I built it to make articles easy to find and easy to read.",
     category: "Publishing / Web Development",
     tags: ["Web", "Publishing"],
     status: { state: "live", label: "Live · ongoing development" },
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     slug: "fenafilter",
     title: "FenaFilter",
     summary:
-      "A football-focused application for filtering and exploring match data. Upload a screenshot of fixtures, describe in plain English what to remove, and the app reviews each match against recent results.",
+      "A football app for filtering match data. You upload a screenshot of fixtures, describe in plain English what you want removed, and it checks each match against recent results.",
     category: "Web Application / AI / Football",
     tags: ["Web", "AI"],
     status: { state: "live", label: "Live · evolving" },
@@ -51,21 +51,21 @@ export const projects: Project[] = [
     featured: true,
     caseStudy: {
       overview:
-        "FenaFilter is a football-focused web application that helps people filter and explore football-related information and match data. It reads an uploaded screenshot of fixtures, applies the rules the user describes in plain English, and returns a cleaner image.",
+        "FenaFilter is a web app for working with football fixtures. You upload a screenshot of a fixture list and describe, in plain English, which matches you want removed. The app reads the screenshot, checks each match against recent results, and gives you back a cleaner image.",
       problem:
-        "Making football data more accessible and useful through filtering and structured application features.",
+        "Football data is useful, but it isn't easy to work with when it's sitting in a screenshot or a long fixture list. I wanted to make it easier to filter and actually use.",
       motivation:
-        "To develop a practical application combining frontend development, football data, APIs and AI.",
+        "I wanted to build a practical app that combined frontend work with football data, external APIs and AI.",
       features: [
         "Reads team names, competitions and kick-off times from an uploaded fixture screenshot",
         "Turns plain-English requests into editable filtering thresholds",
-        "Marks each fixture Keep, Remove or Review — missing data leads to Review, never to removal",
+        "Marks each fixture Keep, Remove or Review. If data is missing, the fixture goes to Review instead of being removed",
         "Two checkpoints: the user confirms the extracted fixtures, then confirms each removal before download",
         "Presents probabilities as estimates based on past results, not guarantees",
       ],
-      role: "Application development, UI, integration of football data APIs, AI functionality, application logic, storage and testing.",
+      role: "My work covered application development, the UI, integrating the football data APIs, the AI features, application logic, storage and testing.",
       // TODO: add approach, challenges, solutions, screenshots and takeaways
-      // when you're ready — empty sections stay hidden.
+      // when you're ready. Empty sections stay hidden.
     },
   },
   {
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     title: "FenaProof",
     subtitle: "The live application is branded Proofline",
     summary:
-      "An application for tracking real-world evidence — organising photos, updates and milestones into a clear, trackable record of work that happens somewhere you can't be.",
+      "An application for tracking real-world work through photos, updates and milestones, giving teams a clear record of progress even when they can't be on-site.",
     category: "Web Application / Evidence Tracking",
     tags: ["Web", "AI"],
     status: { state: "live", label: "Live · evolving" },
@@ -86,16 +86,17 @@ export const projects: Project[] = [
     featured: true,
     caseStudy: {
       overview:
-        "FenaProof is an application focused on tracking real-world evidence and organising proof of real-world activities or claims. The live product, published under the name Proofline, focuses on remote construction and renovation work.",
-      problem: "Keeping real-world evidence organised and trackable.",
+        "FenaProof helps people keep track of evidence for work happening in the real world. The live version is called Proofline and is aimed at remote construction and renovation projects, where the owner can't always be there to check progress in person.",
+      problem:
+        "When work is happening somewhere you can't see it, the photos and updates tend to end up scattered. I wanted one place to keep that evidence organised and easy to follow.",
       features: [
         "Owners define project milestones and the evidence each one requires",
         "Contractors submit photos and updates through a secure link, without an app or account",
         "An evidence timeline with milestone tracking and before-and-after comparison",
-        "AI-assisted evidence analysis that flags missing or reused images — the AI never approves anything on its own",
+        "AI-assisted analysis that flags missing or reused images. The AI points things out but never approves anything on its own",
         "Verification reports and an audit trail",
       ],
-      role: "Product development, application implementation, UI, backend integration, database setup and debugging.",
+      role: "My work covered product development, building the application, the UI, backend integration, database setup and debugging.",
       // TODO: add motivation, approach, challenges and takeaways when ready.
     },
   },
@@ -103,24 +104,25 @@ export const projects: Project[] = [
     slug: "fena-research-agent",
     title: "Fena Research Agent",
     summary:
-      "A Python-based AI research assistant capable of conversational interaction, tool calling, web research and calculator-assisted tasks.",
+      "A Python research assistant you can chat with. When a question needs it, the agent calls tools to search the web or run calculations.",
     category: "AI / Python / Developer Tools",
     tags: ["AI", "Python"],
     status: { state: "experimental", label: "Experimental" },
     stack: ["Python", "OpenAI-compatible APIs", "MiniMax", "DDGS", "Streamlit", "JSON persistence", "pytest"],
-    // No public demo or repository yet — add liveUrl / repoUrl when available.
+    // No public demo or repository yet. Add liveUrl / repoUrl when available.
     featured: true,
     caseStudy: {
       overview:
-        "Fena Research Agent is a Python-based AI research assistant. It holds a conversation, decides when to call tools, searches the web for research, and uses a calculator for numerical tasks.",
-      problem: "Combining research, calculations, and AI assistance in a single workflow.",
+        "Fena Research Agent is an AI research assistant written in Python. You talk to it like a chatbot, and it decides when to use its tools, either searching the web or using a calculator for anything numerical.",
+      problem:
+        "Research often means switching between a search engine, a calculator and an AI chat. I wanted to see if I could bring all three into one workflow.",
       features: [
         "Conversational interaction through an OpenAI-compatible API",
         "Tool calling for web research and calculator-assisted tasks",
         "Memory persisted as JSON between sessions",
         "Both a command-line interface and a Streamlit web interface",
       ],
-      role: "Agent architecture, tool integration, research functionality, memory, CLI and web interface.",
+      role: "My work covered the agent architecture, tool integration, the research features, memory, and both the CLI and the web interface.",
       // TODO: add approach, challenges and takeaways when ready.
     },
   },

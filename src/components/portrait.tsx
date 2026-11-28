@@ -2,7 +2,7 @@ import Image from "next/image";
 import { site } from "@/data/site";
 
 /**
- * Portrait image, or — until `site.portrait` is set — a monogram plate
+ * Portrait image, or a monogram plate until `site.portrait` is set,
  * designed to stand on its own.
  */
 export function Portrait({

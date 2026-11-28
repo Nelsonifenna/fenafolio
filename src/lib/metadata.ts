@@ -19,12 +19,12 @@ export function pageMetadata({
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${title} — ${site.name}`,
+      title: `${title} | ${site.name}`,
       description,
       url: path,
     },
     twitter: {
-      title: `${title} — ${site.name}`,
+      title: `${title} | ${site.name}`,
       description,
     },
   };

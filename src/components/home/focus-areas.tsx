@@ -12,7 +12,7 @@ export function FocusAreas() {
           id="focus-title"
           index="02"
           label="Areas of focus"
-          title="Four disciplines, one practice."
+          title="What I work on."
         />
 
         <p className="-mt-4 mb-14 max-w-2xl text-lg leading-relaxed text-ink-soft text-pretty md:mb-20">

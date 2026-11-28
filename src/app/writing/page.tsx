@@ -19,7 +19,7 @@ export default function WritingPage() {
         title="Guides and reviews on tech, AI and crypto."
         intro={
           <>
-            Practical, beginner-friendly writing published on{" "}
+            I write for{" "}
             <a
               href={publicationLink.url}
               target="_blank"
@@ -28,7 +28,9 @@ export default function WritingPage() {
             >
               FenaDaily
             </a>
-            , the digital publication I built. Each piece opens on FenaDaily in a new tab.
+
+            , the publication I built. These are a few of my articles, mostly practical
+            guides and reviews. Each one opens on FenaDaily in a new tab.
           </>
         }
       />

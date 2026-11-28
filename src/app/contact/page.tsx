@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageHeader
         label="Contact"
         title="Let's talk."
-        intro="Whether you're hiring, collaborating, or just want to compare notes on software, AI or Web3 — I'd be glad to hear from you. Email is the most reliable way to reach me."
+        intro="Whether you're hiring, looking for a collaborator, or just want to talk about software, AI or Web3, I'd like to hear from you. Email is the best way to reach me."
       />
 
       <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-16">

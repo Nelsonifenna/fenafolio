@@ -10,7 +10,7 @@ interface ProjectThumbnailProps {
 }
 
 /**
- * Shows the project screenshot, or — when there isn't one — a quiet
+ * Shows the project screenshot. When there is no screenshot, it shows a quiet
  * typographic plate so layouts never show a broken image.
  */
 export function ProjectThumbnail({
@@ -44,7 +44,7 @@ function Plate({ project }: { project: Project }) {
   return (
     <div
       role="img"
-      aria-label={`${project.title} — ${project.category}`}
+      aria-label={`${project.title}, ${project.category}`}
       className="absolute inset-0 bg-[linear-gradient(to_right,rgb(201_196_184/0.45)_1px,transparent_1px),linear-gradient(to_bottom,rgb(201_196_184/0.45)_1px,transparent_1px)] bg-[size:20px_20px] transition-transform duration-700 ease-out-soft group-hover:scale-[1.02]"
     >
       <svg
@@ -65,7 +65,7 @@ function Plate({ project }: { project: Project }) {
   );
 }
 
-/** A simple geometric motif per primary tag — decorative only. */
+/** A simple geometric motif per primary tag (decorative only). */
 function Motif({ tag }: { tag?: string }) {
   const stroke = "var(--color-accent)";
   switch (tag) {
