@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ifenna Nelson Agada — Portfolio
 
-## Getting Started
+Personal portfolio site built with Next.js (App Router), TypeScript and Tailwind CSS.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts: `npm run build` (production build), `npm start` (serve the build), `npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All content lives in `src/data/`, so you shouldn't need to touch components:
 
-## Learn More
+| File | What it controls |
+| --- | --- |
+| `src/data/site.ts` | Name, role, hero copy, email, location, portrait, navigation, social links |
+| `src/data/projects.ts` | Projects, featured projects, case studies |
+| `src/data/writing.ts` | Articles, tutorials, research, docs samples |
+| `src/data/about.ts` | Focus areas, About page copy, skills, values |
+| `src/data/types.ts` | Type definitions for all of the above |
 
-To learn more about Next.js, take a look at the following resources:
+Conventions:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Empty values are fine.** An empty `email`, social `url`, `liveUrl` or `repoUrl` shows as "to be added" or "pending", never as a broken link.
+- **`placeholder: true`** labels an entry as sample content. Remove it when the entry is real.
+- **`[Placeholder]`** at the start of an About-page string shows it in muted italics with a "Sample content" badge.
+- **Images:** put files in `public/` (e.g. `public/projects/app.png`) and reference them as `/projects/app.png`. Until then, a designed fallback is shown.
+- **Case studies:** add a `caseStudy` object to a project to create `/work/<slug>`. Sections you leave out are hidden. Keep at least one project with a case study (Cache Components requires one static path for that route).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project**, import the repo and keep the defaults (framework: Next.js).
+3. Deploy. You'll get a URL like `your-project.vercel.app`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Canonical URLs, Open Graph and the sitemap use Vercel's production URL automatically. When you connect a custom domain, set `NEXT_PUBLIC_SITE_URL=https://yourdomain.com` in the Vercel project's environment variables and redeploy.
