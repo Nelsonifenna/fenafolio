@@ -5,135 +5,130 @@ import type { Project } from "./types";
  *  PROJECTS
  * ─────────────────────────────────────────────────────────────
  *
- * Every entry below is a PLACEHOLDER. Replace them with your real work.
+ * To add a project, copy an entry and give it a unique `slug`.
+ *  - `tags` drive the Work page filter.
+ *  - `thumbnail`: put an image in /public/projects/ and reference it as
+ *    "/projects/name.webp". Without one, a typographic plate is shown.
+ *  - `liveUrl` / `repoUrl`: leave out until public — nothing is rendered.
+ *  - `caseStudy`: generates /work/<slug>. Sections you leave out are hidden.
+ *  - `featured: true` shows the project on the homepage.
  *
- * To add a project:
- *  1. Copy an entry and give it a unique `slug`.
- *  2. Fill in title, summary, category and stack.
- *  3. Optional: drop a screenshot into /public/projects/ and set
- *     `thumbnail: { src: "/projects/your-image.png", alt: "..." }`.
- *  4. Optional: add `liveUrl` / `repoUrl`. Leave them out until real.
- *  5. Optional: add a `caseStudy` object to generate /work/<slug>.
- *  6. Remove `placeholder: true`.
- *
- * Projects appear in the order listed here. Set `featured: true` to show
- * a project in the homepage "Selected work" section (first 3 are shown).
+ * Screenshots in /public/projects/ were captured from each live site's
+ * homepage on 2026-11-28. Replace them with your own whenever you like.
  */
 export const projects: Project[] = [
   {
-    slug: "sample-case-study",
-    title: "Project One",
+    slug: "fenadaily",
+    title: "FenaDaily",
     summary:
-      "Placeholder — a one or two sentence summary of what the project is, who it is for, and the outcome it produced.",
-    category: "Software",
-    year: "Year",
-    stack: ["Next.js", "TypeScript", "PostgreSQL"],
+      "A digital publication designed to make information easier to discover and read across technology, AI, crypto, business, and other topics.",
+    category: "Publishing / Web Development",
+    tags: ["Web", "Publishing"],
+    status: { state: "live", label: "Live · ongoing development" },
+    stack: ["Next.js", "React", "TypeScript", "WordPress", "APIs", "Vercel", "SEO tools"],
+    thumbnail: {
+      src: "/projects/fenadaily.webp",
+      alt: "FenaDaily homepage, showing a lead article and a list of the latest stories by category",
+    },
+    liveUrl: "https://www.fenadaily.com/",
+    repoUrl: "https://github.com/Nelsonifenna/fenadaily",
     featured: true,
-    placeholder: true,
-    // This placeholder demonstrates the case study template at
-    // /work/sample-case-study. Replace each section with real detail,
-    // or delete sections you don't need — they hide automatically.
+  },
+  {
+    slug: "fenafilter",
+    title: "FenaFilter",
+    summary:
+      "A football-focused application for filtering and exploring match data. Upload a screenshot of fixtures, describe in plain English what to remove, and the app reviews each match against recent results.",
+    category: "Web Application / AI / Football",
+    tags: ["Web", "AI"],
+    status: { state: "live", label: "Live · evolving" },
+    stack: ["Next.js 16", "React 19", "TypeScript", "Vercel Blob", "Gemini API", "API-Football"],
+    thumbnail: {
+      src: "/projects/fenafilter.webp",
+      alt: "FenaFilter landing page with the headline “Your football screenshots. Your rules. AI-powered filtering.” beside an illustrated fixture list",
+    },
+    liveUrl: "https://fenafilter.vercel.app/",
+    featured: true,
     caseStudy: {
       overview:
-        "Placeholder — a short paragraph introducing the project: what it is, the context it was built in, and why it matters.",
+        "FenaFilter is a football-focused web application that helps people filter and explore football-related information and match data. It reads an uploaded screenshot of fixtures, applies the rules the user describes in plain English, and returns a cleaner image.",
       problem:
-        "Placeholder — describe the problem or opportunity. What was difficult, missing or broken before this project existed?",
-      goals: [
-        "Placeholder goal — what success looked like",
-        "Placeholder goal — a constraint you had to respect",
-        "Placeholder goal — who needed to benefit",
+        "Making football data more accessible and useful through filtering and structured application features.",
+      motivation:
+        "To develop a practical application combining frontend development, football data, APIs and AI.",
+      features: [
+        "Reads team names, competitions and kick-off times from an uploaded fixture screenshot",
+        "Turns plain-English requests into editable filtering thresholds",
+        "Marks each fixture Keep, Remove or Review — missing data leads to Review, never to removal",
+        "Two checkpoints: the user confirms the extracted fixtures, then confirms each removal before download",
+        "Presents probabilities as estimates based on past results, not guarantees",
       ],
-      role: "Placeholder — your role and responsibilities, and who you worked with.",
-      approach:
-        "Placeholder — the overall strategy. Why this architecture, these tools, this sequence of work?",
-      process: [
-        {
-          title: "Research",
-          body: "Placeholder — what you learned before building.",
-        },
-        {
-          title: "Build",
-          body: "Placeholder — how the implementation came together.",
-        },
-        {
-          title: "Iterate",
-          body: "Placeholder — feedback, testing and refinement.",
-        },
-      ],
-      challenges: [
-        "Placeholder — a technical or product challenge you faced",
-        "Placeholder — another notable constraint or obstacle",
-      ],
-      solutions: [
-        "Placeholder — how you solved the first challenge",
-        "Placeholder — how you handled the second",
-      ],
-      screenshots: [],
-      takeaways: [
-        "Placeholder — something you learned",
-        "Placeholder — what you would do differently next time",
-      ],
+      role: "Application development, UI, integration of football data APIs, AI functionality, application logic, storage and testing.",
+      // TODO: add approach, challenges, solutions, screenshots and takeaways
+      // when you're ready — empty sections stay hidden.
     },
   },
   {
-    slug: "project-two",
-    title: "Project Two",
+    slug: "fenaproof",
+    title: "FenaProof",
+    subtitle: "Live as Proofline",
     summary:
-      "Placeholder — an AI or research project. Describe the question you explored, the method, and what you found.",
-    category: "AI & Research",
-    year: "Year",
-    stack: ["Python", "PyTorch", "Jupyter"],
+      "An application for tracking real-world evidence — organising photos, updates and milestones into a clear, trackable record of work that happens somewhere you can't be.",
+    category: "Web Application / Evidence Tracking",
+    tags: ["Web", "AI"],
+    status: { state: "live", label: "Live · evolving" },
+    stack: ["Next.js", "TypeScript", "Supabase", "Gemini", "Vercel"],
+    thumbnail: {
+      src: "/projects/fenaproof.webp",
+      alt: "Proofline landing page with the headline “The work happened. Now prove it.” above a demo milestone review",
+    },
+    liveUrl: "https://fenaproof.vercel.app/",
     featured: true,
-    placeholder: true,
+    caseStudy: {
+      overview:
+        "FenaProof is an application focused on tracking real-world evidence and organising proof of real-world activities or claims. The live product, published under the name Proofline, focuses on remote construction and renovation work.",
+      problem: "Keeping real-world evidence organised and trackable.",
+      features: [
+        "Owners define project milestones and the evidence each one requires",
+        "Contractors submit photos and updates through a secure link, without an app or account",
+        "An evidence timeline with milestone tracking and before-and-after comparison",
+        "AI-assisted evidence analysis that flags missing or reused images — the AI never approves anything on its own",
+        "Verification reports and an audit trail",
+      ],
+      role: "Product development, application implementation, UI, backend integration, database setup and debugging.",
+      // TODO: add motivation, approach, challenges and takeaways when ready.
+    },
   },
   {
-    slug: "project-three",
-    title: "Project Three",
+    slug: "fena-research-agent",
+    title: "Fena Research Agent",
     summary:
-      "Placeholder — a Web3 or blockchain project. Describe the protocol, contract or tool and the problem it addresses.",
-    category: "Web3",
-    year: "Year",
-    stack: ["Solidity", "Foundry", "ethers.js"],
+      "A Python-based AI research assistant capable of conversational interaction, tool calling, web research and calculator-assisted tasks.",
+    category: "AI / Python / Developer Tools",
+    tags: ["AI", "Python"],
+    status: { state: "experimental", label: "Experimental" },
+    stack: ["Python", "OpenAI-compatible APIs", "MiniMax", "DDGS", "Streamlit", "JSON persistence", "pytest"],
+    // No public demo or repository yet — add liveUrl / repoUrl when available.
     featured: true,
-    placeholder: true,
-  },
-  {
-    slug: "project-four",
-    title: "Project Four",
-    summary:
-      "Placeholder — a documentation or developer-education project, such as docs you wrote or a learning resource you built.",
-    category: "Technical Writing",
-    year: "Year",
-    stack: ["Markdown", "Docusaurus"],
-    placeholder: true,
-  },
-  {
-    slug: "project-five",
-    title: "Project Five",
-    summary:
-      "Placeholder — an open-source contribution or library. Describe what it does and your part in it.",
-    category: "Open Source",
-    year: "Year",
-    stack: ["TypeScript", "Node.js"],
-    placeholder: true,
-  },
-  {
-    slug: "project-six",
-    title: "Project Six",
-    summary:
-      "Placeholder — a smaller tool, experiment or side project that shows range or curiosity.",
-    category: "Software",
-    year: "Year",
-    stack: ["React", "Tailwind CSS"],
-    placeholder: true,
+    caseStudy: {
+      overview:
+        "Fena Research Agent is a Python-based AI research assistant. It holds a conversation, decides when to call tools, searches the web for research, and uses a calculator for numerical tasks.",
+      problem: "Combining research, calculations, and AI assistance in a single workflow.",
+      features: [
+        "Conversational interaction through an OpenAI-compatible API",
+        "Tool calling for web research and calculator-assisted tasks",
+        "Memory persisted as JSON between sessions",
+        "Both a command-line interface and a Streamlit web interface",
+      ],
+      role: "Agent architecture, tool integration, research functionality, memory, CLI and web interface.",
+      // TODO: add approach, challenges and takeaways when ready.
+    },
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+export const featuredProjects = projects.filter((p) => p.featured).slice(0, 4);
 
-export const projectCategories = Array.from(
-  new Set(projects.map((p) => p.category)),
-);
+export const projectTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

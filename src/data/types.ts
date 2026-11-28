@@ -13,9 +13,8 @@ export interface NavItem {
 }
 
 /**
- * A social or professional profile.
- * Leave `url` empty ("") until you have a real link — the UI will show the
- * entry as "to be added" instead of rendering a broken or fake link.
+ * A social or professional profile. Entries with an empty `url` are not
+ * rendered as links.
  */
 export interface SocialLink {
   label: string;
@@ -24,19 +23,19 @@ export interface SocialLink {
   url: string;
 }
 
-export type ProjectCategory =
-  | "Software"
-  | "AI & Research"
-  | "Web3"
-  | "Technical Writing"
-  | "Open Source";
-
-/** Long-form case study content. Every section is optional. */
+/**
+ * Long-form case study content. Every section is optional — sections left
+ * out are hidden on the page, so only add what is true and known.
+ */
 export interface CaseStudy {
   overview?: string;
   problem?: string;
-  goals?: string[];
+  /** Why you built it. */
+  motivation?: string;
+  /** What the product does — list only features you have verified. */
+  features?: string[];
   role?: string;
+  goals?: string[];
   approach?: string;
   process?: { title: string; body: string }[];
   challenges?: string[];
@@ -45,15 +44,33 @@ export interface CaseStudy {
   takeaways?: string[];
 }
 
+/**
+ * Project status, shown as a small labelled indicator.
+ * `state` controls the dot colour; `label` is the visible text.
+ */
+export interface ProjectStatus {
+  state: "live" | "building" | "experimental";
+  label: string;
+}
+
 export interface Project {
   /** URL-safe identifier, used for /work/[slug]. Must be unique. */
   slug: string;
   title: string;
+  /** Optional line under the title, e.g. an alternate product name. */
+  subtitle?: string;
   summary: string;
-  category: ProjectCategory;
+  /** Display category, e.g. "Publishing / Web Development". */
+  category: string;
+  /**
+   * Short tags used by the Work page filter, e.g. ["Web", "AI"].
+   * The first tag also picks the placeholder artwork when there is no image.
+   */
+  tags: string[];
+  status: ProjectStatus;
   year?: string;
   stack: string[];
-  /** Path under /public (e.g. "/projects/my-app.png") or remote URL. */
+  /** Path under /public (e.g. "/projects/my-app.webp") or remote URL. */
   thumbnail?: { src: string; alt: string };
   liveUrl?: string;
   repoUrl?: string;
@@ -61,33 +78,20 @@ export interface Project {
   featured?: boolean;
   /** Add a case study to generate a /work/[slug] page for this project. */
   caseStudy?: CaseStudy;
-  /**
-   * Marks sample content. Placeholder entries are visibly labelled in the
-   * UI and excluded from the sitemap. Delete the flag (or the entry) when
-   * you replace it with real work.
-   */
+  /** Marks sample content: labelled in the UI, excluded from the sitemap. */
   placeholder?: boolean;
 }
-
-export type WritingType =
-  | "Article"
-  | "Tutorial"
-  | "Research"
-  | "Explainer"
-  | "Documentation";
-
-export type WritingTopic = "Software" | "AI" | "Web3" | "Technical Writing";
 
 export interface WritingEntry {
   /** Unique identifier (used as React key). */
   id: string;
   title: string;
   excerpt: string;
-  type: WritingType;
-  topic: WritingTopic;
-  /** ISO date string, e.g. "2026-03-14". */
+  /** Category, also used by the Writing page filter, e.g. "AI". */
+  category: string;
+  /** ISO date string, e.g. "2026-03-14". Leave out if unknown. */
   date?: string;
-  /** Where it was published, e.g. "Personal blog", "Dev.to". */
+  /** Where it was published, e.g. "FenaDaily". */
   publication?: string;
   url?: string;
   readingTime?: string;
@@ -106,4 +110,6 @@ export interface FocusArea {
 export interface SkillGroup {
   label: string;
   items: string[];
+  /** Optional qualifier, e.g. "Research & exploration". */
+  note?: string;
 }

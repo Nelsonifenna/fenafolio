@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { site } from "@/data/site";
 
-/** Portrait image, or a monogram plate until `site.portrait` is set. */
+/**
+ * Portrait image, or — until `site.portrait` is set — a monogram plate
+ * designed to stand on its own.
+ */
 export function Portrait({
   priority = false,
   className = "",
@@ -22,25 +25,20 @@ export function Portrait({
             className="object-cover grayscale-[15%]"
           />
         ) : (
-          <div
-            role="img"
-            aria-label="Portrait placeholder"
-            className="absolute inset-0 flex items-center justify-center"
-          >
-            <span
-              aria-hidden
-              className="font-serif text-[clamp(5rem,14vw,10rem)] leading-none text-line-strong italic"
-            >
+          <div aria-hidden className="absolute inset-0">
+            <span className="absolute inset-4 border border-line-strong/70" />
+            <span className="absolute inset-0 flex items-center justify-center font-serif text-[clamp(5rem,14vw,10rem)] leading-none text-line-strong italic">
               {site.initials}
             </span>
-            <span aria-hidden className="absolute inset-4 border border-line-strong/70" />
+            <span className="absolute right-8 bottom-8 left-8 flex justify-between font-mono text-[0.625rem] uppercase tracking-[0.08em] text-muted">
+              <span>Build</span>
+              <span>Write</span>
+              <span>Explore</span>
+            </span>
           </div>
         )}
       </div>
-      <figcaption className="eyebrow mt-3 flex justify-between gap-4">
-        <span>{site.name}</span>
-        {!site.portrait && <span>Portrait to be added</span>}
-      </figcaption>
+      <figcaption className="eyebrow mt-3">{site.name}</figcaption>
     </figure>
   );
 }

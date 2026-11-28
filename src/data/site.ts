@@ -2,12 +2,8 @@ import type { NavItem, SocialLink } from "./types";
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  SITE SETTINGS — edit this file first.
+ *  SITE SETTINGS
  * ─────────────────────────────────────────────────────────────
- *
- * Anything marked  TODO  still needs your real information.
- * Empty strings ("") are intentional: the UI hides or labels
- * missing values instead of showing invented ones.
  */
 
 /**
@@ -38,10 +34,10 @@ export const site = {
 
   /** Used as the default <meta name="description">. */
   description:
-    "Ifenna Nelson Agada is a software developer and technical writer working across AI and Web3 — building software and explaining how it works.",
+    "Ifenna Nelson Agada is a software developer and technical writer building digital products and exploring software, AI and emerging technology.",
 
-  /** TODO: add your public email address, e.g. "hello@yourdomain.com". */
-  email: "",
+  /** Public email — used across the site and by the contact form. */
+  email: "nelsonjosep1878@gmail.com",
 
   /**
    * Optional. Leave empty to keep your location private.
@@ -49,7 +45,7 @@ export const site = {
    */
   location: "",
 
-  /** TODO: set to true when you are open to new roles or projects. */
+  /** Set `show: true` to display an availability line in the hero. */
   availability: {
     show: false,
     label: "Open to select projects and roles",
@@ -67,26 +63,23 @@ export const navigation: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-/**
- * TODO: add your real profile URLs. Entries with an empty `url`
- * are shown as "To be added" and never rendered as links.
- * Remove any platforms you don't use, or add new ones.
- */
+/** Profiles shown in the footer, homepage, About and Contact pages. */
 export const socials: SocialLink[] = [
-  { label: "GitHub", url: "" },
-  { label: "LinkedIn", url: "" },
-  { label: "X / Twitter", url: "" },
-  { label: "Medium / Blog", url: "" },
+  { label: "GitHub", handle: "Nelsonifenna", url: "https://github.com/Nelsonifenna" },
+  { label: "LinkedIn", handle: "nelsonjosep", url: "https://www.linkedin.com/in/nelsonjosep" },
+  { label: "X", handle: "@mrfecox", url: "https://x.com/mrfecox" },
+  { label: "FenaDaily", handle: "fenadaily.com", url: "https://www.fenadaily.com/" },
 ];
 
 /** Hero and homepage copy. */
 export const hero = {
   eyebrow: "Software · Writing · AI · Web3",
-  headline: "I build software and write about how it works.",
-  /** A word or phrase from the headline to set in italic accent. Optional. */
-  headlineEmphasis: "write",
+  headline:
+    "I build digital products and explore ideas at the intersection of software, AI, and emerging technology.",
+  /** A phrase from the headline to set in italic accent. Optional. */
+  headlineEmphasis: "software, AI, and emerging technology",
   intro:
-    "I'm Ifenna — a software developer and technical writer. I work where code, research and communication meet: shipping tools, studying emerging technology in AI and Web3, and turning complex systems into writing people can actually use.",
+    "I'm a software developer and technical writer interested in building useful digital products and exploring emerging technologies. My work spans web development, AI-powered applications, technical research, and writing. I enjoy learning by building, adapting to new tools, and turning ideas into real-world products.",
 };
 
-export const closingMessage = "Thanks for reading this far.";
+export const closingMessage = "Always exploring, building, and adapting.";

@@ -9,11 +9,12 @@ import { pageMetadata } from "@/lib/metadata";
 import { ProjectThumbnail } from "@/components/work/project-thumbnail";
 import { ProjectLinks } from "@/components/work/project-links";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Status } from "@/components/ui/status";
 
 /**
  * Only projects with a `caseStudy` get a page; any other slug 404s.
  * Cache Components requires at least one entry here, so keep at least one
- * project with a case study (the sample one, until you add real ones).
+ * project with a case study.
  */
 export function generateStaticParams() {
   return caseStudyProjects.map((p) => ({ slug: p.slug }));
@@ -98,21 +99,26 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <h1 className="mt-5 max-w-4xl font-serif text-display font-normal text-balance">
           {project.title}
         </h1>
+        {project.subtitle && <p className="mt-3 text-muted">{project.subtitle}</p>}
         <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink-soft text-pretty">
           {project.summary}
         </p>
 
-        <dl className="mt-12 grid grid-cols-2 border-t border-line md:grid-cols-[1fr_1fr_2fr]">
-          {[
-            { term: "Year", value: project.year ?? "—" },
-            { term: "Category", value: project.category },
-            { term: "Stack", value: project.stack.join(", ") },
-          ].map(({ term, value }) => (
-            <div key={term} className="border-b border-line py-4 pr-4 md:border-b-0">
-              <dt className="eyebrow">{term}</dt>
-              <dd className="mt-1 text-sm">{value}</dd>
-            </div>
-          ))}
+        <dl className="mt-12 grid border-t border-line sm:grid-cols-[1fr_1fr] md:grid-cols-[1fr_1.2fr_2fr]">
+          <div className="border-b border-line py-4 pr-4 md:border-b-0">
+            <dt className="eyebrow">Status</dt>
+            <dd className="mt-2">
+              <Status status={project.status} />
+            </dd>
+          </div>
+          <div className="border-b border-line py-4 pr-4 md:border-b-0">
+            <dt className="eyebrow">Category</dt>
+            <dd className="mt-1 text-sm">{project.category}</dd>
+          </div>
+          <div className="border-b border-line py-4 pr-4 sm:col-span-2 md:col-span-1 md:border-b-0">
+            <dt className="eyebrow">Stack</dt>
+            <dd className="mt-1 text-sm">{project.stack.join(", ")}</dd>
+          </div>
         </dl>
         <div className="border-y border-line py-4">
           <ProjectLinks project={project} />
@@ -135,8 +141,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </Section>
         )}
         {cs.problem && (
-          <Section title="Problem">
+          <Section title="The problem">
             <p>{cs.problem}</p>
+          </Section>
+        )}
+        {cs.motivation && (
+          <Section title="Why I built it">
+            <p>{cs.motivation}</p>
+          </Section>
+        )}
+        {cs.features && cs.features.length > 0 && (
+          <Section title="What it does">
+            <List items={cs.features} />
           </Section>
         )}
         {cs.goals && cs.goals.length > 0 && (

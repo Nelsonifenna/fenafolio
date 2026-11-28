@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Project, ProjectCategory } from "@/data/types";
+import type { Project } from "@/data/types";
 
 interface ProjectThumbnailProps {
   project: Project;
@@ -10,7 +10,7 @@ interface ProjectThumbnailProps {
 }
 
 /**
- * Shows the project screenshot, or — until one is provided — a quiet
+ * Shows the project screenshot, or — when there isn't one — a quiet
  * typographic plate so layouts never show a broken image.
  */
 export function ProjectThumbnail({
@@ -21,7 +21,7 @@ export function ProjectThumbnail({
 }: ProjectThumbnailProps) {
   return (
     <div
-      className={`relative aspect-[4/3] overflow-hidden bg-paper-deep ${className}`}
+      className={`relative aspect-[4/3] overflow-hidden border border-line bg-paper-deep ${className}`}
     >
       {project.thumbnail ? (
         <Image
@@ -30,26 +30,21 @@ export function ProjectThumbnail({
           fill
           sizes={sizes}
           preload={priority}
-          className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.02]"
+          className="object-cover object-top transition-transform duration-700 ease-out-soft group-hover:scale-[1.02]"
         />
       ) : (
-        <PlaceholderPlate category={project.category} title={project.title} />
+        <Plate project={project} />
       )}
     </div>
   );
 }
 
-function PlaceholderPlate({
-  category,
-  title,
-}: {
-  category: ProjectCategory;
-  title: string;
-}) {
+/** Typographic artwork used when a project has no screenshot. */
+function Plate({ project }: { project: Project }) {
   return (
     <div
       role="img"
-      aria-label={`Image placeholder for ${title}`}
+      aria-label={`${project.title} — ${project.category}`}
       className="absolute inset-0 bg-[linear-gradient(to_right,rgb(201_196_184/0.45)_1px,transparent_1px),linear-gradient(to_bottom,rgb(201_196_184/0.45)_1px,transparent_1px)] bg-[size:20px_20px] transition-transform duration-700 ease-out-soft group-hover:scale-[1.02]"
     >
       <svg
@@ -58,63 +53,47 @@ function PlaceholderPlate({
         viewBox="0 0 400 300"
         preserveAspectRatio="xMidYMid slice"
       >
-        <Motif category={category} />
+        <Motif tag={project.tags[0]} />
       </svg>
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 md:p-5">
-        <span className="eyebrow">{category}</span>
-        <span className="eyebrow">Image to be added</span>
+      <div aria-hidden className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 md:p-6">
+        <span className="font-serif text-2xl leading-none tracking-tight text-ink md:text-3xl">
+          {project.title}
+        </span>
+        <span className="eyebrow hidden sm:inline">{project.stack[0]}</span>
       </div>
     </div>
   );
 }
 
-/** A simple geometric motif per category — decorative only. */
-function Motif({ category }: { category: ProjectCategory }) {
+/** A simple geometric motif per primary tag — decorative only. */
+function Motif({ tag }: { tag?: string }) {
   const stroke = "var(--color-accent)";
-  switch (category) {
-    case "AI & Research":
+  switch (tag) {
+    case "AI":
       return (
         <g fill="none" stroke={stroke} strokeWidth="1">
           {[30, 55, 80, 105].map((r) => (
-            <circle key={r} cx="200" cy="140" r={r} opacity={1 - r / 160} />
+            <circle key={r} cx="200" cy="130" r={r} opacity={1 - r / 160} />
           ))}
+          <circle cx="200" cy="130" r="3" fill={stroke} />
         </g>
       );
-    case "Web3":
-      return (
-        <g fill="none" stroke={stroke} strokeWidth="1">
-          {[120, 170, 220, 270].map((x, i) => (
-            <rect key={x} x={x - 18} y={122 + (i % 2) * 8} width="36" height="36" />
-          ))}
-          <path d="M138 140H152M188 148H202M238 140H252" />
-        </g>
-      );
-    case "Technical Writing":
+    case "Publishing":
       return (
         <g stroke={stroke} strokeWidth="1">
-          {[90, 110, 130, 150, 170, 190].map((y, i) => (
+          {[80, 100, 120, 140, 160, 180].map((y, i) => (
             <line key={y} x1="120" x2={i === 5 ? 220 : 280} y1={y} y2={y} />
           ))}
-        </g>
-      );
-    case "Open Source":
-      return (
-        <g fill="none" stroke={stroke} strokeWidth="1">
-          <path d="M140 200V100M140 150C140 120 200 130 220 100M140 170C170 170 230 175 260 140" />
-          <circle cx="140" cy="100" r="5" />
-          <circle cx="220" cy="100" r="5" />
-          <circle cx="260" cy="140" r="5" />
-          <circle cx="140" cy="200" r="5" />
         </g>
       );
     default:
       return (
         <g fill="none" stroke={stroke} strokeWidth="1">
-          <rect x="120" y="80" width="160" height="120" />
-          <line x1="120" x2="280" y1="100" y2="100" />
-          <rect x="135" y="115" width="60" height="70" />
-          <line x1="210" x2="265" y1="125" y2="125" />
-          <line x1="210" x2="250" y1="140" y2="140" />
+          <rect x="120" y="70" width="160" height="120" />
+          <line x1="120" x2="280" y1="90" y2="90" />
+          <rect x="135" y="105" width="60" height="70" />
+          <line x1="210" x2="265" y1="115" y2="115" />
+          <line x1="210" x2="250" y1="130" y2="130" />
         </g>
       );
   }

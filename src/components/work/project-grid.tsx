@@ -1,33 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import type { Project, ProjectCategory } from "@/data/types";
+import type { Project } from "@/data/types";
 import { FilterTabs } from "@/components/filter-tabs";
 import { ProjectCard } from "./project-card";
 
 interface ProjectGridProps {
   projects: Project[];
-  categories: ProjectCategory[];
+  tags: string[];
 }
 
-export function ProjectGrid({ projects, categories }: ProjectGridProps) {
-  const [filter, setFilter] = useState<ProjectCategory | "All">("All");
+export function ProjectGrid({ projects, tags }: ProjectGridProps) {
+  const [filter, setFilter] = useState<string>("All");
   const visible =
-    filter === "All" ? projects : projects.filter((p) => p.category === filter);
+    filter === "All" ? projects : projects.filter((p) => p.tags.includes(filter));
 
-  const counts: Partial<Record<ProjectCategory | "All", number>> = {
-    All: projects.length,
-  };
-  for (const c of categories) {
-    counts[c] = projects.filter((p) => p.category === c).length;
+  const counts: Record<string, number> = { All: projects.length };
+  for (const t of tags) {
+    counts[t] = projects.filter((p) => p.tags.includes(t)).length;
   }
 
   return (
     <div>
       <div className="mb-12 flex flex-col gap-4 border-y border-line py-4 md:flex-row md:items-center md:justify-between">
         <FilterTabs
-          label="Filter projects by category"
-          options={categories}
+          label="Filter projects"
+          options={tags}
           value={filter}
           onChange={setFilter}
           counts={counts}
@@ -49,7 +47,7 @@ export function ProjectGrid({ projects, categories }: ProjectGridProps) {
           ))}
         </div>
       ) : (
-        <p className="py-16 text-center text-muted">No projects in this category yet.</p>
+        <p className="py-16 text-center text-muted">No projects with this tag yet.</p>
       )}
     </div>
   );

@@ -19,8 +19,8 @@ export function ContactCta() {
             Have a project, role or idea worth discussing?
           </h2>
           <p className="mt-6 max-w-lg leading-relaxed text-paper/75">
-            I&apos;m interested in software, writing and research work — and in
-            conversations with people exploring the same questions.
+            I&apos;m interested in building useful products, writing about
+            technology, and talking with people exploring the same ideas.
           </p>
           <div className="mt-10 text-2xl md:text-3xl [&_.text-muted]:text-paper/60">
             <EmailLink />
@@ -34,7 +34,7 @@ export function ContactCta() {
             </ButtonLink>
           </div>
         </div>
-        <div className="md:col-span-4 md:col-start-9 md:pt-14 [&_a:hover]:text-accent-soft! [&_.border-line]:border-paper/15 [&_.text-ink-soft]:text-paper/85">
+        <div className="md:col-span-4 md:col-start-9 md:pt-14 [&_a:hover]:text-accent-soft! [&_.border-line]:border-paper/15 [&_.text-ink-soft]:text-paper/85 [&_.text-muted]:text-paper/60">
           <p className="eyebrow mb-4">Profiles</p>
           <SocialLinks />
         </div>

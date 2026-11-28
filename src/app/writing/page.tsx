@@ -1,4 +1,5 @@
-import { writing, writingTypes } from "@/data/writing";
+import { ArrowUpRight } from "lucide-react";
+import { publicationLink, writing, writingCategories } from "@/data/writing";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/ui/page-header";
 import { WritingIndex } from "@/components/writing/writing-index";
@@ -6,7 +7,7 @@ import { WritingIndex } from "@/components/writing/writing-index";
 export const metadata = pageMetadata({
   title: "Writing",
   description:
-    "Technical articles, tutorials, research notes and documentation on software, AI and Web3 by Ifenna Nelson Agada.",
+    "Guides and reviews on technology, AI and crypto by Ifenna Nelson Agada, published on FenaDaily.",
   path: "/writing",
 });
 
@@ -15,11 +16,38 @@ export default function WritingPage() {
     <div className="pb-24 md:pb-32">
       <PageHeader
         label="Writing"
-        title="Notes on software, AI and Web3."
-        intro="Technical articles, tutorials, research summaries and documentation samples. Writing is how I make sure I understand something — and how I try to help others do the same."
+        title="Guides and reviews on tech, AI and crypto."
+        intro={
+          <>
+            Practical, beginner-friendly writing published on{" "}
+            <a
+              href={publicationLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
+            >
+              FenaDaily
+            </a>
+            , the digital publication I built. Each piece opens on FenaDaily in a new tab.
+          </>
+        }
       />
       <div className="container-page">
-        <WritingIndex entries={writing} types={writingTypes} />
+        <WritingIndex entries={writing} categories={writingCategories} />
+        <a
+          href={publicationLink.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-10 inline-flex items-center gap-2 text-sm font-medium"
+        >
+          <span className="link-underline pb-0.5">{publicationLink.label}</span>
+          <ArrowUpRight
+            aria-hidden
+            className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            strokeWidth={1.75}
+          />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
       </div>
     </div>
   );
